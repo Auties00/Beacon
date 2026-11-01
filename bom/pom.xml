@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    An imported BOM carries its parent's dependencyManagement too, so beacon-parent has none; metadata, flattening
+    and the release profile come from it. The versions below follow the BOM's own,
+    which every Beacon artifact shares.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.github.auties00</groupId>
+        <artifactId>beacon-parent</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <artifactId>beacon-bom</artifactId>
+    <packaging>pom</packaging>
+    <name>${project.groupId}:${project.artifactId}</name>
+    <description>Beacon bill of materials: aligns the versions of every Beacon artifact</description>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.github.auties00</groupId>
+                <artifactId>beacon-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.auties00</groupId>
+                <artifactId>beacon-fcm</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.auties00</groupId>
+                <artifactId>beacon-apns</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>
