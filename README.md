@@ -1,5 +1,6 @@
 <!-- Link + badge definitions (maintained in one place) -->
 [javadoc]: https://javadoc.io/doc/com.github.auties00/beacon-core
+[central]: https://central.sonatype.com/artifact/com.github.auties00/beacon-core
 [license]: LICENSE
 [issues]: https://github.com/Auties00/Beacon/issues
 [java26]: https://openjdk.org/projects/jdk/26/
@@ -7,6 +8,7 @@
 [protobuf]: https://github.com/Auties00/Protobuf
 [dd-plist]: https://github.com/3breadt/dd-plist
 
+[badge-central]: https://img.shields.io/maven-central/v/com.github.auties00/beacon-core?style=for-the-badge&label=MAVEN%20CENTRAL&labelColor=0b0e14&color=2f81f7
 [badge-javadoc]: https://img.shields.io/badge/JAVADOC-read-2f81f7?style=for-the-badge&logo=readthedocs&logoColor=white&labelColor=0b0e14
 [badge-license]: https://img.shields.io/badge/LICENSE-MIT-2f81f7?style=for-the-badge&labelColor=0b0e14
 [badge-java]: https://img.shields.io/badge/JAVA-26-f89820?style=for-the-badge&logo=openjdk&logoColor=white&labelColor=0b0e14
@@ -21,6 +23,7 @@
 
 <br/>
 
+[![Maven Central][badge-central]][central]
 [![Java][badge-java]][java26]
 [![License][badge-license]][license]
 [![Javadoc][badge-javadoc]][javadoc]
@@ -81,20 +84,20 @@ Requires **Java 26**. Add the vendor you need; `beacon-core` comes with it.
 <dependency>
     <groupId>com.github.auties00</groupId>
     <artifactId>beacon-fcm</artifactId>
-    <version>0.1.0</version>
+    <version>1.0.0</version>
 </dependency>
 <dependency>
     <groupId>com.github.auties00</groupId>
     <artifactId>beacon-apns</artifactId>
-    <version>0.1.0</version>
+    <version>1.0.0</version>
 </dependency>
 ```
 
 **Gradle (Kotlin DSL)**
 
 ```kotlin
-implementation("com.github.auties00:beacon-fcm:0.1.0")
-implementation("com.github.auties00:beacon-apns:0.1.0")
+implementation("com.github.auties00:beacon-fcm:1.0.0")
+implementation("com.github.auties00:beacon-apns:1.0.0")
 ```
 
 **Module path**
@@ -116,7 +119,7 @@ requires com.github.auties00.beacon.fcm;   // or com.github.auties00.beacon.apns
         <dependency>
             <groupId>com.github.auties00</groupId>
             <artifactId>beacon-bom</artifactId>
-            <version>0.1.0</version>
+            <version>1.0.0</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -136,7 +139,7 @@ requires com.github.auties00.beacon.fcm;   // or com.github.auties00.beacon.apns
 ```
 
 ```kotlin
-implementation(platform("com.github.auties00:beacon-bom:0.1.0"))
+implementation(platform("com.github.auties00:beacon-bom:1.0.0"))
 implementation("com.github.auties00:beacon-fcm")
 implementation("com.github.auties00:beacon-apns")
 ```

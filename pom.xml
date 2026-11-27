@@ -60,7 +60,7 @@
 
     <properties>
         <!-- The version of every module; a -SNAPSHOT between releases. -->
-        <revision>0.1.0-SNAPSHOT</revision>
+        <revision>1.0.0</revision>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>26</java.version>
         <protoc.version>3.4.5</protoc.version>
@@ -69,12 +69,12 @@
         <junit.version>5.11.4</junit.version>
         <maven.compiler.plugin.version>3.15.0</maven.compiler.plugin.version>
         <maven.surefire.plugin.version>3.5.2</maven.surefire.plugin.version>
-        <maven.source.plugin.version>3.3.1</maven.source.plugin.version>
-        <maven.javadoc.plugin.version>3.11.2</maven.javadoc.plugin.version>
-        <maven.gpg.plugin.version>3.2.7</maven.gpg.plugin.version>
-        <maven.enforcer.plugin.version>3.5.0</maven.enforcer.plugin.version>
-        <central.publishing.plugin.version>0.8.0</central.publishing.plugin.version>
-        <flatten.plugin.version>1.6.0</flatten.plugin.version>
+        <maven.source.plugin.version>3.4.0</maven.source.plugin.version>
+        <maven.javadoc.plugin.version>3.12.0</maven.javadoc.plugin.version>
+        <maven.gpg.plugin.version>3.2.8</maven.gpg.plugin.version>
+        <maven.enforcer.plugin.version>3.7.0</maven.enforcer.plugin.version>
+        <central.publishing.plugin.version>0.12.0</central.publishing.plugin.version>
+        <flatten.plugin.version>1.10.0</flatten.plugin.version>
         <!-- Tests tagged "live" reach Google and Apple; pass -Dtest.excludedGroups= to run them. -->
         <test.excludedGroups>live</test.excludedGroups>
         <!-- The lowest visibility javadoc documents; -Djavadoc.show=private lints every member. -->
@@ -172,7 +172,8 @@
     <profiles>
         <!--
             Produces what Maven Central requires of every module (a sources jar and a javadoc jar next to each jar,
-            and a signature next to every file) and uploads it through the Central Portal. Dry run:
+            and a signature next to every file) and publishes it through the Central Portal once the Portal validates
+            it: ./mvnw -Prelease deploy. Dry run:
             ./mvnw -Prelease -Dgpg.skip -DskipTests verify
         -->
         <profile>
@@ -191,8 +192,9 @@
                                 </goals>
                                 <configuration>
                                     <rules>
+                                        <!-- The Central publishing plugin does not run on Maven 4 -->
                                         <requireMavenVersion>
-                                            <version>[3.9,)</version>
+                                            <version>[3.9,4)</version>
                                         </requireMavenVersion>
                                         <requireJavaVersion>
                                             <version>[${java.version},)</version>
@@ -246,10 +248,11 @@
                                     <goal>sign</goal>
                                 </goals>
                                 <configuration>
-                                    <gpgArguments>
-                                        <arg>--pinentry-mode</arg>
-                                        <arg>loopback</arg>
-                                    </gpgArguments>
+                                    <!-- The key every com.github.auties00 release has been signed with, published on
+                                         keyserver.ubuntu.com. The passphrase comes from gpg-agent or
+                                         MAVEN_GPG_PASSPHRASE, never from a POM or settings.xml -->
+                                    <keyname>32B2CBA8EF9C09DD</keyname>
+                                    <bestPractices>true</bestPractices>
                                 </configuration>
                             </execution>
                         </executions>
@@ -263,8 +266,8 @@
                         <configuration>
                             <publishingServerId>central</publishingServerId>
                             <deploymentName>Beacon ${project.version}</deploymentName>
-                            <autoPublish>false</autoPublish>
-                            <waitUntil>validated</waitUntil>
+                            <autoPublish>true</autoPublish>
+                            <waitUntil>published</waitUntil>
                         </configuration>
                     </plugin>
                 </plugins>
