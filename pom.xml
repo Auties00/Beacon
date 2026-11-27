@@ -60,7 +60,7 @@
 
     <properties>
         <!-- The version of every module; a -SNAPSHOT between releases. -->
-        <revision>1.0.0</revision>
+        <revision>1.0.1-SNAPSHOT</revision>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>26</java.version>
         <protoc.version>3.4.5</protoc.version>
